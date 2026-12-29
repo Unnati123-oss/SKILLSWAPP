@@ -1,38 +1,46 @@
+// Import Express
 const express = require("express");
-const bcrypt = require("bcryptjs");
-const User = require("../models/User");
 
+// Create router
 const router = express.Router();
 
-// Register a new user
-router.post("/register", async (req, res) => {
+// Import User model
+const User = require("../models/User");
+
+// Import bcrypt for password hashing
+const bcrypt = require("bcryptjs");
+
+// Signup API
+router.post("/signup", async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        // Get user details and selected skills
+        const {
+            name,
+            email,
+            password,
+            skillsToTeach,
+            skillsToLearn
+        } = req.body;
 
-        // Check if all fields are provided
-        if (!name || !email || !password) {
-            return res.status(400).json({
-                message: "All fields are required"
-            });
-        }
-
-        // Check if user already exists
+        // Check if email already exists
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
             return res.status(400).json({
-                message: "User already exists"
+                message: "Email already registered"
             });
         }
 
-        // Hash the password before saving
+        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create a new user
+        // Create new user with selected skills
         const user = new User({
             name,
             email,
-            password: hashedPassword
+            password: hashedPassword,
+            skillsToTeach,
+            skillsToLearn
         });
 
         // Save user in MongoDB
@@ -49,4 +57,42 @@ router.post("/register", async (req, res) => {
     }
 });
 
+// Login API
+router.post("/login", async (req, res) => {
+    try {
+        // Get email and password
+        const { email, password } = req.body;
+
+        // Find user in MongoDB
+        const user = await User.findOne({ email });
+
+        // Check if user exists
+        if (!user) {
+            return res.status(401).json({
+                message: "Invalid email or password"
+            });
+        }
+
+        // Compare password with hashed password
+        const isMatch = await bcrypt.compare(password, user.password);
+
+        if (!isMatch) {
+            return res.status(401).json({
+                message: "Invalid email or password"
+            });
+        }
+
+        // Send success response
+        res.status(200).json({
+            message: "Login successful"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+// Export router
 module.exports = router;

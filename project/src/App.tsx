@@ -6,7 +6,8 @@ import Communities from '@/pages/Communities';
 import Discover from '@/pages/Discover';
 import Landing from '@/pages/Landing';
 import LiveRoom from '@/pages/LiveRoom';
-import Matches from '@/pages/Matches';
+// Temporary Matches page
+const Matches = () => <div>Skill Matches</div>;
 import Messages from '@/pages/Messages';
 import Profile from '@/pages/Profile';
 import Settings from '@/pages/Settings';
