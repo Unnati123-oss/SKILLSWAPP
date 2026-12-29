@@ -310,6 +310,7 @@ export default function Auth({ mode }: { mode: 'login' | 'signup' }) {
                 Email address
                 <input
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(event) => {
                     setEmail(event.target.value);
@@ -322,13 +323,15 @@ export default function Auth({ mode }: { mode: 'login' | 'signup' }) {
               <label>
                 Password
                 <span>
-                  {!isSignup && <a href="#reset">Forgot password?</a>}
+                 {!isSignup && (<Link to="/forgot-password">Forgot password?</Link>
+                )}
                 </span>
 
                 <div className="password-input">
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={password}
+                    autoComplete={isSignup ? 'new-password' : 'current-password'}
                     onChange={(event) => {
                       setPassword(event.target.value);
                       setError('');
