@@ -8,7 +8,7 @@ import { LogoMark } from '@/components/Visuals';
 
 const teachOptions = [
   'Figma', 'Writing', 'React', 'Photography',
-  'Cooking', 'Public speaking', 'Guitar', 'Illustration',
+  'Cooking','Public speaking', 'Guitar', 'Illustration',
   'Python', 'JavaScript', 'Java', 'C++', 'Data science',
   'Machine learning', 'Graphic design', 'Video editing',
   'Singing', 'Dancing', 'Chess', 'Yoga', 'Pottery',
