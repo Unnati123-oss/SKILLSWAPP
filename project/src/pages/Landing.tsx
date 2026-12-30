@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Heart, Sparkles, Video } from 'lucide-react';
-import showcase from '@/assets/SkillSwap_App_Design_Showcase.png';
+import learningImage from '@/assets/SkillSwap_App_Design_Showcase.png';
 import { LogoMark } from '@/components/Visuals';
 
 const steps = [
@@ -25,12 +25,18 @@ export default function Landing() {
             <div className="hero-actions"><Link to="/signup" className="button button-primary button-large">Start swapping <ArrowRight size={17} /></Link><Link to="/discover" className="text-link">Explore the community <ArrowRight size={15} /></Link></div>
             <div className="hero-proof"><div className="proof-avatars"><span className="avatar avatar-sm avatar-blue">AS</span><span className="avatar avatar-sm avatar-coral">DK</span><span className="avatar avatar-sm avatar-gold">RN</span><span className="avatar avatar-sm avatar-teal">+4k</span></div><span>Join 4,200+ curious people swapping skills</span></div>
           </div>
-          <div className="hero-art">
-            <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
-            <div className="hero-card hero-card-main"><img src={showcase} alt="SkillSwap app inspiration" /><div className="hero-card-caption"><span><Sparkles size={14} /> Designed for real curiosity</span><strong>One small exchange can change your week.</strong></div></div>
-            <div className="floating-note note-match"><span className="note-icon"><Heart size={15} fill="currentColor" /></span><div><strong>New match</strong><span>95% with Aarav</span></div></div>
-            <div className="floating-note note-session"><span className="note-icon note-icon-teal"><Video size={15} /></span><div><strong>Live session</strong><span>Starts in 24 minutes</span></div></div>
-          </div>
+          {/* Right-side homepage illustration */}
+           <div className="hero-art">
+              <img
+                src={learningImage}
+                alt="Students learning together on a laptop"
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  objectFit: 'contain'
+                 }}
+                  />
+              </div>
         </section>
         <section id="community" className="signal-row page-width"><div><strong>Skills are better when shared.</strong><span>From first drafts to deep dives, there is room for every kind of learner.</span></div><div className="signal-stat"><b>4.2k</b><span>active learners</span></div><div className="signal-stat"><b>18k</b><span>skills exchanged</span></div><div className="signal-stat"><b>92%</b><span>feel more motivated</span></div></section>
         <section id="how-it-works" className="steps-section page-width"><div className="section-heading landing-heading"><div><div className="eyebrow">A better way to learn</div><h2>Less pressure. More <em>progress.</em></h2></div><p>Because the best teachers are still learning, too.</p></div><div className="step-grid">{steps.map(({ icon: Icon, number, title, detail }) => <article className="step-card" key={number}><span className="step-number">{number}</span><div className="step-icon"><Icon size={20} /></div><h3>{title}</h3><p>{detail}</p><ArrowRight className="step-arrow" size={18} /></article>)}</div></section>
